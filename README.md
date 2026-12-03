@@ -13,6 +13,13 @@
 > 3. **Mandatory Full Backup Before Any Write:** Dump all `16 MiB` of SPI flash (`mtd0..mtd5`) and record `ethaddr`, `nSerial`, and `goi_config` before touching `mtd0`.
 > 4. **3.3 V Hardware Limit Only:** The `S25FL128S` SPI flash and `PEB98035` SoC are strictly `2.7 V – 3.6 V` (`3.3 V` nominal). Unmodified black CH341A programmers output **`5.0 V`** on I/O lines and can permanently destroy the chip — verify `<= 3.3 V` on every pin with a multimeter before connecting external SPI hardware.
 
+> [!NOTE]
+> ## 🤖 AI / LLM-Assisted Development Disclaimer
+>
+> **Large Language Models (LLMs / AI coding and reverse-engineering assistants)** were used extensively to help reverse-engineer Ghidra decompilation output, draft the U-Boot `v2026.10` drivers and SRAM SPL, build the tightened QEMU cold-boot clock-gating model, author Python backup/extraction/recovery tools, and write documentation and agent skills.
+>
+> All critical behaviors and release binaries were **empirically tested under human supervision** in tightened QEMU (`-M lantiq-falcon`) and on live Nokia G-010S-P silicon (see [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md)). However, AI-assisted embedded firmware can contain subtle edge cases — **independently inspect code and verify checksums before flashing any hardware.**
+
 ---
 
 ## Overview
@@ -45,7 +52,7 @@ Stock Nokia U-Boot (`2011.12`) is packed inside a **Lantiq Falcon BootROM `V1.1.
    - `drivers/net/falcon_eth.c`: Deferred `falcon_eth_write_hwaddr()` until `priv->gpe_init` is active in `falcon_eth_start()` so early MAC setup never touches unclocked EIM registers.
    - `drivers/net/falcon_eth.c`: Updated `sys_eth_activate()` mask from `0x400` to **`0x480`** so both `SGMII_MAC/MDIO` (`0x80`) and `SERDES` (`0x400`) are clocked on cold boot.
 
-Both cold boot to `FALCON-2026 =>` (`dm tree` 5/5 drivers probed, `DDR2: 64 MiB OK`, `crc32=0xa14a9c9c`, `mtd1` `goi_config` intact) and hands-free OpenWrt kernel autoboot were verified on live G-010S-P hardware ([cold-boot log](docs/logs/mtd0_v2026_uart_recovery_coldboot_log.txt)) and under tightened clock/PLL-gating QEMU ([QEMU log](docs/logs/qemu_strict_v2026_pass_log.txt)).
+Both cold boot to `FALCON-2026 =>` (`dm tree` 5/5 drivers probed, `DDR2: 64 MiB OK`, `crc32=0xa14a9c9c`, `mtd1` `goi_config` intact) and hands-free OpenWrt kernel autoboot were verified on live G-010S-P hardware ([cold-boot log](docs/logs/mtd0_v2026_uart_recovery_coldboot_log.txt)) and under tightened clock/PLL-gating QEMU ([QEMU log](docs/logs/qemu_synthetic_full_test_log.txt)). See [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md) for the complete 4-suite verification matrix.
 
 ---
 
@@ -53,14 +60,31 @@ Both cold boot to `FALCON-2026 =>` (`dm tree` 5/5 drivers probed, `DDR2: 64 MiB 
 
 | Path / Branch | Contents |
 |---|---|
-| `branch: main` (this tree) | Build scripts, U-Boot port patch & isolated source tree, recovery scripts, QEMU model, agent skills, and hardware docs. |
+| `branch: main` (this tree) | Build scripts, U-Boot port patch & isolated source tree, backup/extraction/recovery tools, QEMU model, agent skills, test results, and hardware docs. |
 | `branch: u-boot-v2026.10-falcon` | Full GPLv2+ U-Boot `v2026.10` Git tree (based on commit `55084065`) with the Nokia G-010S-P port committed cleanly. |
 | [`BUILD.md`](BUILD.md) & [`scripts/build_uboot.sh`](scripts/build_uboot.sh) | Reproducible Ubuntu/Debian build recipe producing `mtd0_v2026.10_coldboot.bin`, RAM binary, and SPL. |
 | [`uboot/`](uboot) | Git patch [`0001-falcon-nokia-g010sp-v2026.10.patch`](uboot/0001-falcon-nokia-g010sp-v2026.10.patch) and browsable copy of added Falcon/Nokia source files under [`uboot/src/`](uboot/src). |
-| [`tools/`](tools) | [`uart_bootrom_recover.py`](tools/uart_bootrom_recover.py) (BootROM `V1.1.4` Pin 4+5 XMODEM-CRC + `loady`), [`spi_flash_recover.py`](tools/spi_flash_recover.py) (`flashrom` wrapper), [`build_falcon_mtd0.py`](tools/build_falcon_mtd0.py), and [`parse_falcon_uboot.py`](tools/parse_falcon_uboot.py). |
+| [`tools/`](tools) | [`backup_nor_flash.py`](tools/backup_nor_flash.py) (full 16 MiB SSH NOR backup & offline verifier), [`extract_stock_artifacts.py`](tools/extract_stock_artifacts.py) (`goi_config` CSVs, BootROM XMODEM payload, Ghidra ELF, kernels, SquashFS), [`uart_bootrom_recover.py`](tools/uart_bootrom_recover.py) (BootROM `V1.1.4` Pin 4+5 XMODEM-CRC + `loady`), [`spi_flash_recover.py`](tools/spi_flash_recover.py) (`flashrom` wrapper), [`build_falcon_mtd0.py`](tools/build_falcon_mtd0.py), and [`parse_falcon_uboot.py`](tools/parse_falcon_uboot.py). |
 | [`qemu/`](qemu) | Tightened cold-boot POR clock/PLL-gating QEMU machine model ([`falcon.c`](qemu/falcon.c) and [`qemu/README.md`](qemu/README.md)). |
-| [`.agents/skills/`](.agents/skills) | Agent skill runbooks: [`nokia-g010sp-bootrom-recovery`](.agents/skills/nokia-g010sp-bootrom-recovery/SKILL.md), [`nokia-g010sp-hardware-ops`](.agents/skills/nokia-g010sp-hardware-ops/SKILL.md), and [`nokia-g010sp-uboot-re`](.agents/skills/nokia-g010sp-uboot-re/SKILL.md). |
-| [`docs/`](docs) | [`RECOVERY_AND_UNBRICK_GUIDE.md`](docs/RECOVERY_AND_UNBRICK_GUIDE.md), [`SPI_BODGE_WIRE_RECOVERY_AND_UBOOT_AUDIT.md`](docs/SPI_BODGE_WIRE_RECOVERY_AND_UBOOT_AUDIT.md), [`UBOOT_ANALYSIS_AND_SINGLE_PARTITION_REPORT.md`](docs/UBOOT_ANALYSIS_AND_SINGLE_PARTITION_REPORT.md), [`HARDWARE_AND_ISP_NOTES.md`](docs/HARDWARE_AND_ISP_NOTES.md), and sanitized verification logs. |
+| [`.agents/skills/`](.agents/skills) | Agent skill runbooks: [`nokia-g010sp-backup-extract`](.agents/skills/nokia-g010sp-backup-extract/SKILL.md), [`nokia-g010sp-bootrom-recovery`](.agents/skills/nokia-g010sp-bootrom-recovery/SKILL.md), [`nokia-g010sp-hardware-ops`](.agents/skills/nokia-g010sp-hardware-ops/SKILL.md), and [`nokia-g010sp-uboot-re`](.agents/skills/nokia-g010sp-uboot-re/SKILL.md). |
+| [`docs/`](docs) | [`TEST_RESULTS.md`](docs/TEST_RESULTS.md), [`BACKUP_AND_EXTRACTION_GUIDE.md`](docs/BACKUP_AND_EXTRACTION_GUIDE.md), [`RECOVERY_AND_UNBRICK_GUIDE.md`](docs/RECOVERY_AND_UNBRICK_GUIDE.md), [`SPI_BODGE_WIRE_RECOVERY_AND_UBOOT_AUDIT.md`](docs/SPI_BODGE_WIRE_RECOVERY_AND_UBOOT_AUDIT.md), [`UBOOT_ANALYSIS_AND_SINGLE_PARTITION_REPORT.md`](docs/UBOOT_ANALYSIS_AND_SINGLE_PARTITION_REPORT.md), [`HARDWARE_AND_ISP_NOTES.md`](docs/HARDWARE_AND_ISP_NOTES.md), and sanitized logs in [`docs/logs/`](docs/logs). |
+
+---
+
+## Step 0: Full 16 MiB NOR Backup & Stock Artifact Extraction
+
+Before modifying your module, capture a complete `16,777,216`-byte SPI NOR dump and extract your stock BootROM recovery payload (`stock_bootrom_xmodem.bin`) and `goi_config` optical calibration CSVs (see [`docs/BACKUP_AND_EXTRACTION_GUIDE.md`](docs/BACKUP_AND_EXTRACTION_GUIDE.md)):
+
+```bash
+# 1. Full 16 MiB backup over live OpenWrt SSH (checks on-ONT md5sum & decodes goi_config)
+python3 tools/backup_nor_flash.py --host 192.168.1.10 --out-dir ./my_stick_backup
+python3 tools/backup_nor_flash.py --verify-existing ./my_stick_backup
+
+# 2. Extract critical stock artifacts (BootROM XMODEM TLV payload, Ghidra ELF, calibration CSVs, kernels, SquashFS)
+python3 tools/extract_stock_artifacts.py \
+    --full-flash ./my_stick_backup/full_flash_16MB.bin \
+    --out-dir ./extracted_artifacts
+```
 
 ---
 

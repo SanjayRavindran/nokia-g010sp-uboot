@@ -90,3 +90,5 @@ Before writing any self-built `mtd0_v2026.10_coldboot.bin` to a physical SFP sti
 1. Build QEMU with [`qemu/falcon.c`](qemu/falcon.c) (see [`qemu/README.md`](qemu/README.md)).
 2. Boot your `mtd0_v2026.10_coldboot.bin` concatenated with a 16 MiB SPI image (filled with a dummy/redacted `mtd1` env) under `qemu-system-mips -M lantiq-falcon`.
 3. Verify **zero** `FALCON BUS FAULT` aborts across cold boot, `Loading Environment from SPIFlash... OK`, `sf probe 0`, `ping` (verifies `SYS_ETH` SGMII + GPE clocking), `saveenv`, and `reset`.
+
+Recorded verification results across clean patch builds (`nokia_g010sp_defconfig` and `nokia_g010sp_ram_defconfig`), tightened QEMU, and live hardware are published in [`docs/TEST_RESULTS.md`](docs/TEST_RESULTS.md).
