@@ -717,4 +717,12 @@ config SYNQUACER_SPI
 	  be used to access the SPI interface and SPI NOR flash on platforms
 	  embedding this HS-SPI IP core.
 
+
+config FALCON_SPI
+	bool "Lantiq Falcon EBU Serial Flash SPI driver"
+	depends on ARCH_FALCON && DM_SPI
+	select SPI_MEM
+	help
+	  Enable the Lantiq Falcon EBU-SF SPI flash controller driver.
+
 endif # menu "SPI Support"

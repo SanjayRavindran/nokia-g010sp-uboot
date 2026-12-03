@@ -1124,6 +1124,13 @@ source "drivers/net/phy/Kconfig"
 source "drivers/net/pfe_eth/Kconfig"
 source "drivers/net/fsl-mc/Kconfig"
 
+
+config FALCON_ETH
+	bool "Lantiq Falcon GPE/SGMII Ethernet driver"
+	depends on ARCH_FALCON && DM_ETH
+	help
+	  Enable the Lantiq Falcon GPE/SGMII Ethernet MAC driver.
+
 endif # NETDEVICES
 
 endmenu

@@ -175,6 +175,18 @@ config TARGET_BOSTON
 	imply USB_XHCI_PCI
 	imply CMD_USB
 
+config ARCH_FALCON
+	bool "Support Lantiq Falcon SoCs"
+	select HAS_FIXED_TIMER_FREQUENCY
+	select DM
+	select DM_SERIAL
+	select OF_CONTROL
+	select SUPPORT_BIG_ENDIAN
+	select SUPPORTS_CPU_MIPS32_R2
+	select MIPS_TUNE_34KC
+	select SKIP_LOWLEVEL_INIT
+	imply CMD_DM
+
 config TARGET_XILFPGA
 	bool "Support Imagination Xilfpga"
 	select HAS_FIXED_TIMER_FREQUENCY
@@ -203,6 +215,7 @@ source "arch/mips/mach-jz47xx/Kconfig"
 source "arch/mips/mach-pic32/Kconfig"
 source "arch/mips/mach-mtmips/Kconfig"
 source "arch/mips/mach-octeon/Kconfig"
+source "arch/mips/mach-falcon/Kconfig"
 
 if MIPS
 

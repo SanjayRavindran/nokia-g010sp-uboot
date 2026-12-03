@@ -115,3 +115,4 @@ obj-y += mscc_eswitch/
 obj-y += phy/
 obj-y += qe/
 obj-y += ti/
+obj-$(CONFIG_FALCON_ETH) += falcon_eth.o
