@@ -1,0 +1,20 @@
+# Build outputs & cloned U-Boot worktrees
+build/
+u-boot-src/
+*.bin
+*.elf
+*.uImage
+*.lzma
+*.tar.*
+*.o
+*.su
+*.cmd
+*.d
+*.img
+*.image
+*.zip
+*.pdf
+__pycache__/
+*.pyc
+*.log
+.DS_Store

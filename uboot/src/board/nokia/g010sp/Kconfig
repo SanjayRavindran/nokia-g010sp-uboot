@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0+
+
+if TARGET_NOKIA_G010SP_RAM
+
+config SYS_VENDOR
+	default "nokia"
+
+config SYS_BOARD
+	default "g010sp"
+
+config SYS_CONFIG_NAME
+	default "nokia_g010sp_ram"
+
+config SYS_DCACHE_SIZE
+	default 32768
+
+config SYS_DCACHE_LINE_SIZE
+	default 32
+
+config SYS_ICACHE_SIZE
+	default 32768
+
+config SYS_ICACHE_LINE_SIZE
+	default 32
+
+endif

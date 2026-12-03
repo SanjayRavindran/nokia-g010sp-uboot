@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0+
+
+menu "Lantiq Falcon platforms"
+	depends on ARCH_FALCON
+
+config SYS_SOC
+	default "falcon"
+
+choice
+	prompt "Board select"
+
+config TARGET_NOKIA_G010SP_RAM
+	bool "Nokia G-010S-P SFP ONT (RAM chainload)"
+	help
+	  RAM-chainloadable U-Boot target for Nokia/Alcatel-Lucent G-010S-P.
+
+endchoice
+
+source "board/nokia/g010sp/Kconfig"
+
+endmenu

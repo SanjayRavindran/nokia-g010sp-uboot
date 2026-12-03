@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0+
+
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	model = "Nokia G-010S-P SFP ONT";
+	compatible = "nokia,g010sp", "lantiq,falcon";
+
+	aliases {
+		serial0 = &serial0;
+		spi0 = &sflash;
+		ethernet0 = &eth0;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x4000000>;
+	};
+
+	serial0: serial@1e100c00 {
+		compatible = "lantiq,asc";
+		reg = <0x1e100c00 0x100>;
+		clock-frequency = <100000000>;
+	};
+
+	sflash: spi@18000000 {
+		compatible = "lantiq,sflash-falcon";
+		reg = <0x18000000 0x100>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		flash@0 {
+			compatible = "jedec,spi-nor";
+			reg = <0>;
+			spi-max-frequency = <25000000>;
+		};
+	};
+
+	eth0: ethernet@1d400000 {
+		compatible = "lantiq,falcon-eth";
+		reg = <0x1d400000 0x100000>;
+	};
+};

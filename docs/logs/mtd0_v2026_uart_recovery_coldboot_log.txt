@@ -1,0 +1,410 @@
+7
+ROM: CFG 0x00000007
+
+ROM: XMODEM
+
+Chw fuse format 1
+
+
+U-Boot 2011.12-lantiq-gpon-1.2.24 (Nov 03 2014 - 22:46:28), Build: falcon_sfp_linux
+
+Board: SFP
+DRAM:  64 MiB
+Now running in RAM - U-Boot at: 83fc8000
+SF: Detected S25FL129P_64K with page size 64 KiB, total 16 MiB
+Chip:  FALCON-S (A22)
+Bootmode: 0x07
+Reset cause: Power-On Reset
+CPU Clock: 400 MHz
+Net:   SGMII, SERDES [PRIME]
+gpio: pin 3 (gpio 3) value is 1
+gpio: pin 2 (gpio 2) value is 1
+gpio: pin 105 (gpio 105) value is 0
+gpio: pin 106 (gpio 106) value is 1
+gpio: pin 107 (gpio 107) value is 1
+gpio: pin 108 (gpio 108) value is 1
+Press SPACE to delay and Ctrl-C to abort autoboot in 5 seconds
+FALCON => <INTERRUPT>
+FALCON => printenv ethaddr nSerial committed_image
+ethaddr=00:06:B5:XX:XX:02
+nSerial=SROTBCXXXXXX
+committed_image=0
+FALCON => sf probe 0
+SF: Detected S25FL129P_64K with page size 64 KiB, total 16 MiB
+FALCON => sf read 0x81700000 0x40000 0x10000
+FALCON => crc32 0x81700000 0x10000
+CRC32 for 81700000 ... 8170ffff ==> ca64bba4
+FALCON => loady 0x81400000
+## Ready for binary (ymodem) dxyzModem - CRC mode, 2(SOH)/256(STX)/0(CAN) packets, 2 retries
+## Total Size      = 0x00040000 = 262144 Bytes
+FALCON => crc32 0x81400000 0x40000
+CRC32 for 81400000 ... 8143ffff ==> a14a9c9c
+FALCON => sf erase 0 40000
+SF: 262144 bytes @ 0x0 Erased: OK
+FALCON => sf write 0x81400000 0 40000
+FALCON => sf read 0x81500000 0 40000
+FALCON => crc32 0x81500000 0x40000
+CRC32 for 81500000 ... 8153ffff ==> a14a9c9c
+FALCON => cmp.b 0x81400000 0x81500000 40000
+Total of 262144 bytes were the same
+FALCON => sf read 0x81780000 0x40000 0x10000
+FALCON => crc32 0x81780000 0x10000
+CRC32 for 81780000 ... 8178ffff ==> ca64bba4
+FALCON => reset
+ROM: V1.1.4
+ROM: CFG 0x00000006
+
+ROM: SFLASH-4
+
+
+Falcon SPL v2026.10 (cold-boot)
+DDR2: 64 MiB OK
+SPL: Jumping to 0x81000000
+
+
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+SoC:   Lantiq Falcon A22 (CHIPID 0x201b8083, CPU 400 MHz)
+Model: Nokia G-010S-P SFP ONT
+Board: Nokia G-010S-P SFP ONT
+DRAM:  64 MiB
+Core:  5 devices, 5 uclasses, devicetree: separate
+Loading Environment from SPIFlash...
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+Loading Environment from SPIFlash... OK
+In:    serial@1e100c00
+Out:   serial@1e100c00
+Err:   serial@1e100c00
+Net:   eth0: ethernet@1d400000
+[2K
+Hit any key to stop autoboot: 5[2K
+Hit any key to stop autoboot: 0
+FALCON-2026 => version
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+mipsel-openwrt-linux-gcc (OpenWrt GCC 14.4.0 r0+37309-79759981c3) 14.4.0
+GNU ld (GNU Binutils) 2.46.1
+FALCON-2026 => bdinfo
+boot_params = 0x80000100
+DRAM bank   = 0x00000000
+-> start    = 0x80000000
+-> size     = 0x04000000
+flashstart  = 0x00000000
+flashsize   = 0x00000000
+flashoffset = 0x00000000
+baudrate    = 115200 bps
+relocaddr   = 0x83fa0000
+reloc off   = 0x02fa0000
+Build       = 32-bit
+current eth = ethernet@1d400000
+ethaddr     = 00:06:b5:xx:xx:02
+IP addr     = 192.168.1.10
+fdt_blob    = 0x83e8fba0
+lmb_dump_all:
+ memory.count = 0x1
+ memory[0]	[0x80000000-0x83ffffff], 0x4000000 bytes, flags: none
+ reserved.count = 0x1
+ reserved[0]	[0x82e8f000-0x83ffffff], 0x1171000 bytes, flags: no-overwrite
+devicetree  = separate
+FALCON-2026 => dm tree
+ Class     Seq    Probed  Driver                Name
+-----------------------------------------------------------
+ root          0  [ + ]   root_driver           root_driver
+ serial        0  [ + ]   serial_lantiq_asc     |-- serial@1e100c00
+ spi           0  [ + ]   falcon_spi            |-- spi@18000000
+ spi_flash     0  [ + ]   jedec_spi_nor         |   `-- flash@0
+ ethernet      0  [ + ]   falcon_eth            `-- ethernet@1d400000
+FALCON-2026 => chipinfo
+Chip:      FALCON (A22)
+CHIPID:    0x201b8083
+CHIPTYPE:  0x8da7e180
+CONFIG:    0x00400000
+STATUS0:   0x00000000
+CPU Clock: 400 MHz
+FALCON-2026 => ddrstatus
+DDR status (0xbf701160): 0x64000000
+Slice 0: DLL locked (0x00000099)
+Slice 1: DLL locked (0x00000093)
+Port active mask: 0x12 (P1=100, P3=256, P4=256)
+FALCON-2026 => sf probe 0
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+FALCON-2026 => sf read 0x81400000 0x0 0x40000
+device 0 offset 0x0, size 0x40000
+SF: 262144 bytes @ 0x0 Read: OK
+FALCON-2026 => crc32 0x81400000 0x40000
+crc32 for 81400000 ... 8143ffff ==> a14a9c9c
+FALCON-2026 => printenv ethaddr nSerial committed_image bootcmd max_kernel_size
+ethaddr=00:06:B5:XX:XX:02
+nSerial=SROTBCXXXXXX
+committed_image=0
+bootcmd=run boot_image0
+max_kernel_size=180000
+FALCON-2026 => printenv goi_config
+goi_config=begin-base64 644 goi_config@<REDACTED_PER_MODULE_CALIBRATION_BLOB>@====@
+FALCON-2026 => reset
+
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+SoC:   Lantiq Falcon A22 (CHIPID 0x201b8083, CPU 400 MHz)
+Model: Nokia G-010S-P SFP ONT
+Board: Nokia G-010S-P SFP ONT
+DRAM:  64 MiB
+Core:  5 devices, 5 uclasses, devicetree: separate
+Loading Environment from SPIFlash...
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+Loading Environment from SPIFlash... OK
+In:    serial@1e100c00
+Out:   serial@1e100c00
+Err:   serial@1e100c00
+Net:   eth0: ethernet@1d400000
+[2K
+Hit any key to stop autoboot: 5[2K
+Hit any key to stop autoboot: 4[2K
+Hit any key to stop autoboot: 3[2K
+Hit any key to stop autoboot: 2[2K
+Hit any key to stop autoboot: 1[2K
+Hit any key to stop autoboot: 0
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+device 0 offset 0xc0000, size 0x180000
+SF: 1572864 bytes @ 0xc0000 Read: OK
+## Booting kernel from Legacy Image at 80f00000 ...
+   Image Name:   SFP_7.5.3
+   Image Type:   MIPS Linux Kernel Image (lzma compressed)
+   Data Size:    1212233 Bytes = 1.2 MiB
+   Load Address: 80002000
+   Entry Point:  80002000
+   Verifying Checksum ... OK
+Working FDT set to 0
+   Uncompressing Kernel Image to 80002000
+
+Starting kernel ...
+
+[    0.000000] Linux version 3.10.49 (sean@Lantiq-DEV) (gcc version 4.8.3 (OpenWrt/Linaro GCC 4.8-2014.04 14.07_ltq) ) #1 Mon Mar 21 15:34:09 CST 2022
+
+[    0.000000] SoC: Falcon rev A22
+
+[    0.000000] bootconsole [early0] enabled
+
+[    0.000000] CPU revision is: 00019556 (MIPS 34Kc)
+
+[    0.000000] MIPS: machine is SFP - Lantiq Falcon SFP Stick
+
+[    0.000000] e=memsize=64
+
+[    0.000000] e=initrd_start=0xA0000000
+
+[    0.000000] e=initrd_size=0x0
+
+[    0.000000] e=flash_start=0x00000000
+
+[    0.000000] e=flash_size=0x0
+
+[    0.000000] e=ethaddr=00:06:B5:XX:XX:02
+
+[    0.000000] MEMSIZE = 67108864
+
+[    0.000000] Determined physical RAM map:
+
+[    0.000000]  memory: 04000000 @ 00000000 (usable)
+
+[    0.000000] debug: ignoring loglevel setting.
+
+[    0.000000] User-defined physical RAM map:
+
+[    0.000000]  memory: 03f00000 @ 00000000 (usable)
+
+[    0.000000] Initrd not found or empty - disabling initrd
+
+[    0.000000] Zone ranges:
+
+[    0.000000]   Normal   [mem 0x00000000-0x03efffff]
+
+[    0.000000] Movable zone start for each node
+
+[    0.000000] Early memory node ranges
+
+[    0.000000]   node   0: [mem 0x00000000-0x03efffff]
+
+[    0.000000] On node 0 totalpages: 16128
+
+[    0.000000] free_area_init_node: node 0, pgdat 803149f0, node_mem_map 81003ec0
+
+[    0.000000]   Normal zone: 126 pages used for memmap
+
+[    0.000000]   Normal zone: 0 pages reserved
+
+[    0.000000]   Normal zone: 16128 pages, LIFO batch:3
+
+[    0.000000] Primary instruction cache 32kB, VIPT, 4-way, linesize 32 bytes.
+
+[    0.000000] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+
+[    0.000000] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+
+[    0.000000] pcpu-alloc: [0] 0 
+
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 16002
+
+[    0.000000] Kernel command line: rootfstype=squashfs,jffs2 ip=192.168.1.10:192.168.1.100:192.168.2.1:255.255.255.0:::off ethaddr=00:06:B5:XX:XX:02 machtype=SFP ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M mtdparts=sflash:256k(uboot)ro,512k(uboot_env),7424k(linux),8192k(image1) console=ttyLTQ0,115200 init=/etc/preinit
+
+[    0.000000] PID hash table entries: 256 (order: -2, 1024 bytes)
+
+[    0.000000] Dentry cache hash table entries: 8192 (order: 3, 32768 bytes)
+
+[    0.000000] Inode-cache hash table entries: 4096 (order: 2, 16384 bytes)
+
+[    0.000000] Writing ErrCtl register=00001000
+
+[    0.000000] Readback ErrCtl register=00001000
+
+[    0.000000] Memory: 60204k/64512k available (2597k kernel code, 4308k reserved, 664k data, 184k init, 0k highmem)
+
+[    0.000000] NR_IRQS:328
+
+[    0.000000] Setting up vectored interrupts
+
+[    0.000000] CPU Clock: 400MHz
+
+[    0.000000] Calibrating delay loop... 265.98 BogoMIPS (lpj=531968)
+
+[    0.036000] pid_max: default: 32768 minimum: 301
+
+[    0.040000] Mount-cache hash table entries: 512
+
+[    0.048000] pinctrl core: initialized pinctrl subsystem
+
+[    0.052000] NET: Registered protocol family 16
+
+[    0.072000] pinctrl-falcon pinctrl.4: Init done
+
+[    0.092000] bio: create slab <bio-0> at 0
+
+[    0.096000] FALC(tm) ON GPIO Driver, (C) 2012 Lantiq Deutschland Gmbh
+
+[    0.104000] Switching to clocksource MIPS
+
+[    0.112000] NET: Registered protocol family 2
+
+[    0.116000] TCP established hash table entries: 512 (order: 0, 4096 bytes)
+
+[    0.124000] TCP bind hash table entries: 512 (order: -1, 2048 bytes)
+
+[    0.128000] TCP: Hash tables configured (established 512 bind 512)
+
+[    0.136000] TCP: reno registered
+
+[    0.140000] UDP hash table entries: 256 (order: 0, 4096 bytes)
+
+[    0.144000] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+
+[    0.152000] NET: Registered protocol family 1
+
+[    0.156000] RPC: Registered named UNIX socket transport module.
+
+[    0.160000] RPC: Registered udp transport module.
+
+[    0.168000] RPC: Registered tcp transport module.
+
+[    0.172000] RPC: Registered tcp NFSv4.1 backchannel transport module.
+
+[    0.180000] EASY98000 LED driver, Version 1.0.1 (c) Copyright 2013, Lantiq Deutschland GmbH
+
+[    0.188000] Wired TLB entries for Linux read_c0_wired() = 0
+
+[    0.196000] config3 0x2425 MT 1
+
+[    0.196000] MVPControl 0x2, STLB 0 VPC 1 EVP 0
+
+[    0.196000] mvpconf0 0xb8008403, PVPE 1 PTC 3 M 1
+
+[    0.208000] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+
+[    0.216000] jffs2: version 2.2 (NAND) (SUMMARY) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+
+[    0.224000] msgmni has been set to 117
+
+[    0.232000] io scheduler noop registered
+
+[    0.232000] io scheduler deadline registered (default)
+
+[    0.240000] 1e100c00.serial: ttyLTQ0 at MMIO 0x1e100c00 (irq = 104) is a lantiq,asc
+
+[    0.248000] console [ttyLTQ0] enabled, bootconsole disabled
+[    0.248000] console [ttyLTQ0] enabled, bootconsole disabled
+
+[    0.268000] m25p80 spi0.0: found s25fl129p1, expected s25fl129p0
+[    0.272000] m25p80 spi0.0: s25fl129p1 (16384 Kbytes)
+[    0.276000] 4 cmdlinepart partitions found on MTD device sflash
+[    0.280000] Creating 4 MTD partitions on "sflash":
+[    0.288000] 0x000000000000-0x000000040000 : "uboot"
+[    0.292000] 0x000000040000-0x0000000c0000 : "uboot_env"
+[    0.300000] 0x0000000c0000-0x000000800000 : "linux"
+[    0.304000] 0x0000001e7f89-0x000000800000 : "rootfs"
+[    0.308000] mtd: partition "rootfs" must either start or end on erase block boundary or be smaller than an erase block -- forcing read-only
+[    0.324000] mtd: device 3 (rootfs) set to be root filesystem
+[    0.328000] mtd: partition "rootfs_data" created automatically, ofs=0x4b0000, len=0x350000
+[    0.336000] 0x0000004b0000-0x000000800000 : "rootfs_data"
+[    0.344000] 0x000000800000-0x000001000000 : "image1"
+[    0.352000] wdt 1f8803f0.watchdog: Init done
+[    0.356000] TCP: cubic registered
+[    0.356000] NET: Registered protocol family 17
+[    0.364000] 8021q: 802.1Q VLAN Support v1.8
+[   12.420000] VFS: Mounted root (squashfs filesystem) readonly on device 31:3.
+[   12.428000] Freeing unused kernel memory: 184K (80332000 - 80360000)
+procd: Console is alive
+procd: - watchdog -
+[   15.436000] pps_core: LinuxPPS API ver. 1 registered
+[   15.440000] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[   15.452000] PTP clock support registered
+procd: - preinit -
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+jffs2 is ready
+jffs2 is ready
+[   19.432000] jffs2: notice: (274) jffs2_build_xattr_subsystem: complete building xattr subsystem, 1 of xdatum (1 unchecked, 0 orphan) and 29 of xref (0 dead, 9 orphan) found.
+switching to overlay
+procd: - early -
+procd: - watchdog -
+procd: - ubus -
+procd: - init -
+Please press Enter to activate this console.
+[   22.248000] IFXOS, Version 1.6.6 (c) Copyright 2009, Lantiq Deutschland GmbH
+[   22.356000] NET: Registered protocol family 10
+[   22.400000] GPON SFP I2C Slave Driver, Version 2.2.1 (c) Copyright 2015, Lantiq Beteiligungs-GmbH & Co. KG
+[   22.420000] [sfp_i2c] vpe code <sfp_i2c_vpe.bin> with size <4060 bytes> loaded!
+[   22.424000] VPE loader: VPE1 running successfully
+[   22.516000] FALC(tm) ON Optic Driver, version 7.5.1.0 (c) Copyright 2015, Lantiq Beteiligungs-GmbH & Co. KG
+[   22.960000] FALC(tm) ON Base Driver, Version 7.5.1.0 (c) Copyright 2017, Intel Corporation - Testpatch GPONSW-3406 v H05
+[   23.008000] FALC(tm) ON Ethernet Driver, Version 7.5.1.0 (c) Copyright 2017, Intel Corporation - Testpatch GPONSW-3406 v H05
+[   23.064000] nf_conntrack version 0.5.0 (943 buckets, 3772 max)
+[   23.140000] xt_time: kernel timezone is -0000
+[   23.152000] ip_tables: (C) 2000-2006 Netfilter Core Team
+
+
+
+BusyBox v1.24.2 () built-in shell (ash)
+
+ OpenWrt - (14.07_ltq) --- Lantiq Edition for GPON
+ ----------------------------------------------
+root@Alcatel-Lucent:/# uname -a
+Linux Alcatel-Lucent 3.10.49 #1 Mon Mar 21 15:34:09 CST 2022 mips GNU/Linux
+root@Alcatel-Lucent:/# cat /proc/mtd
+dev:    size   erasesize  name
+mtd0: 00040000 00010000 "uboot"
+mtd1: 00080000 00010000 "uboot_env"
+mtd2: 00740000 00010000 "linux"
+mtd3: 00618077 00010000 "rootfs"
+mtd4: 00350000 00010000 "rootfs_data"
+mtd5: 00800000 00010000 "image1"
+root@Alcatel-Lucent:/# dd if=/dev/mtd0ro bs=262144 count=1 2>/dev/null | sha256s
+
+um
+/bin/ash: sha256sum: not found
+root@Alcatel-Lucent:/# fw_printenv ethaddr nSerial committed_image bootcmd
+ethaddr=00:06:B5:XX:XX:02
+nSerial=SROTBCXXXXXX
+committed_image=0
+bootcmd=run boot_image0
+root@Alcatel-Lucent:/# fw_printenv goi_config | wc -c
+1091
+root@Alcatel-Lucent:/# 

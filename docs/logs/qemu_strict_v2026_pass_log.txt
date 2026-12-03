@@ -1,0 +1,129 @@
+
+ROM: V1.1.4
+ROM: CFG 0x00000006
+ROM: SFLASH-4
+
+Falcon SPL v2026.10 (cold-boot)
+DDR2: 64 MiB OK
+SPL: Jumping to 0x81000000
+
+
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+SoC:   Lantiq Falcon A22 (CHIPID 0x201b8083, CPU 400 MHz)
+Model: Nokia G-010S-P SFP ONT
+Board: Nokia G-010S-P SFP ONT
+DRAM:  64 MiB
+Core:  5 devices, 5 uclasses, devicetree: separate
+Loading Environment from SPIFlash...
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+Loading Environment from SPIFlash... OK
+In:    serial@1e100c00
+Out:   serial@1e100c00
+Err:   serial@1e100c00
+Net:   eth0: ethernet@1d400000
+[2K
+Hit any key to stop autoboot: 5[2K
+Hit any key to stop autoboot: 0
+FALCON-2026 => version
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+mipsel-openwrt-linux-gcc (OpenWrt GCC 14.4.0 r0+37309-79759981c3) 14.4.0
+GNU ld (GNU Binutils) 2.46.1
+FALCON-2026 => bdinfo
+boot_params = 0x80000100
+DRAM bank   = 0x00000000
+-> start    = 0x80000000
+-> size     = 0x04000000
+flashstart  = 0x00000000
+flashsize   = 0x00000000
+flashoffset = 0x00000000
+baudrate    = 115200 bps
+relocaddr   = 0x83fa0000
+reloc off   = 0x02fa0000
+Build       = 32-bit
+current eth = ethernet@1d400000
+ethaddr     = 00:06:b5:xx:xx:01
+IP addr     = 192.168.1.10
+fdt_blob    = 0x83e8fba0
+lmb_dump_all:
+ memory.count = 0x1
+ memory[0]	[0x80000000-0x83ffffff], 0x4000000 bytes, flags: none
+ reserved.count = 0x1
+ reserved[0]	[0x82e8f000-0x83ffffff], 0x1171000 bytes, flags: no-overwrite
+devicetree  = separate
+FALCON-2026 => dm tree
+ Class     Seq    Probed  Driver                Name
+-----------------------------------------------------------
+ root          0  [ + ]   root_driver           root_driver
+ serial        0  [ + ]   serial_lantiq_asc     |-- serial@1e100c00
+ spi           0  [ + ]   falcon_spi            |-- spi@18000000
+ spi_flash     0  [ + ]   jedec_spi_nor         |   `-- flash@0
+ ethernet      0  [ + ]   falcon_eth            `-- ethernet@1d400000
+FALCON-2026 => chipinfo
+Chip:      FALCON (A22)
+CHIPID:    0x201b8083
+CHIPTYPE:  0x8da7e180
+CONFIG:    0x00400000
+STATUS0:   0x00000000
+CPU Clock: 400 MHz
+FALCON-2026 => ddrstatus
+DDR status (0xbf701160): 0x6700083f
+Slice 0: DLL locked (0x00000099)
+Slice 1: DLL locked (0x00000093)
+Port active mask: 0x12 (P1=100, P3=256, P4=256)
+FALCON-2026 => sf probe 0
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+FALCON-2026 => sf read 0x81400000 0x0 0x40000
+device 0 offset 0x0, size 0x40000
+SF: 262144 bytes @ 0x0 Read: OK
+FALCON-2026 => crc32 0x81400000 0x40000
+crc32 for 81400000 ... 8143ffff ==> a14a9c9c
+FALCON-2026 => printenv ethaddr nSerial goi_config
+ethaddr=00:06:B5:XX:XX:01
+nSerial=SROTBCXXXXXX
+goi_config=begin-base64 644 goi_config@<REDACTED_PER_MODULE_CALIBRATION_BLOB>@====@
+FALCON-2026 => setenv ipaddr 192.168.1.222
+FALCON-2026 => setenv serverip 192.168.1.100
+FALCON-2026 => ping 192.168.1.100
+SGMII: Link Speed is 1000 Mbps - FULL duplex connection
+Using ethernet@1d400000 device
+
+ARP Retry count exceeded; starting again
+ping failed; host 192.168.1.100 is not alive
+FALCON-2026 => setenv qemu_strict_ok 1
+FALCON-2026 => saveenv
+Saving Environment to SPIFlash... Erasing SPI flash...Writing to SPI flash...done
+Valid environment: 2
+OK
+FALCON-2026 => reset
+
+ROM: V1.1.4
+ROM: CFG 0x00000006
+ROM: SFLASH-4
+
+Falcon SPL v2026.10 (cold-boot)
+DDR2: 64 MiB OK
+SPL: Jumping to 0x81000000
+
+
+U-Boot 2026.10-dirty (Dec 02 2026 - 16:43:41 +0000)
+
+SoC:   Lantiq Falcon A22 (CHIPID 0x201b8083, CPU 400 MHz)
+Model: Nokia G-010S-P SFP ONT
+Board: Nokia G-010S-P SFP ONT
+DRAM:  64 MiB
+Core:  5 devices, 5 uclasses, devicetree: separate
+Loading Environment from SPIFlash...
+SF: Detected s25fl128s with page size 256 Bytes, erase size 64 KiB, total 16 MiB
+Loading Environment from SPIFlash... OK
+In:    serial@1e100c00
+Out:   serial@1e100c00
+Err:   serial@1e100c00
+Net:   eth0: ethernet@1d400000
+[2K
+Hit any key to stop autoboot: 5[2K
+Hit any key to stop autoboot: 0
+FALCON-2026 => printenv qemu_strict_ok
+qemu_strict_ok=1
+FALCON-2026 => 
