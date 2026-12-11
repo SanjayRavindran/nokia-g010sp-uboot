@@ -1,5 +1,8 @@
 # Nokia G-010S-P Mainline U-Boot (`v2026.10`) & Recovery Suite
 
+> [!IMPORTANT]
+> **Flashing the unified 4-partition layout (U-Boot + OpenWrt 25.12.6)? Read [`docs/FLASHING_GUIDE.md`](docs/FLASHING_GUIDE.md) first.** **Back up the full 16 MiB flash and your unique `goi_config` calibration / MAC / serials BEFORE anything else.** These exist only on your stick and cannot be regenerated. Release `v2026.10-g010sp-r2` (4-partition) replaces the stock layout; `v2026.10-g010sp-r1` keeps the stock layout.
+
 > [!CAUTION]
 > ## ⚠️ Bricking & Hardware Damage Disclaimer
 >

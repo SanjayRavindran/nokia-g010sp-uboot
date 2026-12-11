@@ -276,7 +276,15 @@ def extract_bank_components(bank_bytes: bytes, bank_label: str, out_dir: Path, u
                     unpack_dir = out_dir / f"{bank_label}_rootfs_unpacked"
                     if unpack_dir.exists():
                         shutil.rmtree(unpack_dir)
-                    subprocess.run([unsquashfs, "-no-progress", "-d", str(unpack_dir), str(sqfs_path)], check=True)
+                    res = subprocess.run([unsquashfs, "-no-progress", "-d", str(unpack_dir), str(sqfs_path)])
+                    if res.returncode == 2:
+                        print(
+                            f"[WARN] unsquashfs returned 2 for {sqfs_path.name} "
+                            "(likely skipped special device nodes as non-root); continuing.",
+                            file=sys.stderr,
+                        )
+                    elif res.returncode != 0:
+                        raise subprocess.CalledProcessError(res.returncode, res.args)
                     info["squashfs"]["unpacked_dir"] = unpack_dir.name
                 else:
                     info["squashfs"]["unpack_warning"] = "unsquashfs not found in PATH"
