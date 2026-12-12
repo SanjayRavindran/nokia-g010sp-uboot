@@ -128,3 +128,12 @@ This project is distributed under the **GNU General Public License v2.0 or later
 
 - Complete corresponding source code for all release binaries is published directly on the [`u-boot-v2026.10-falcon`](https://github.com/SanjayRavindran/nokia-g010sp-uboot/tree/u-boot-v2026.10-falcon) branch **and** as a self-contained source tarball (`u-boot-v2026.10-nokia-g010sp-complete-source.tar.xz`) attached to each GitHub Release.
 - Stock vendor firmware dumps, proprietary datasheets, and module calibration backups are intentionally excluded.
+
+---
+
+## Boot guard and TFTP rescue (4-partition build)
+
+`nokia_g010sp_4part_defconfig` counts failed boots in the U-Boot environment (`CONFIG_BOOTCOUNT_ENV`). After **3 boots that never reach a healthy OpenWrt** (the `gpon-bootguard` job clears the counter), U-Boot runs `rescue`: static IP (default `192.168.1.10`), TFTP server `192.168.1.100`, file `openwrt-lantiq-falcon-nokia_g-010s-p-initramfs-kernel.bin`, booted from RAM. If TFTP fails it stays at the U-Boot prompt and writes no flash. Firmware that does not arm the guard is never counted. Details, variables and operating commands: [`docs/BOOT_GUARD_TFTP_RESCUE.md`](docs/BOOT_GUARD_TFTP_RESCUE.md) and the skill in [`.agents/skills/nokia-g010sp-uboot-tftp-rescue`](.agents/skills/nokia-g010sp-uboot-tftp-rescue/SKILL.md).
+
+> [!WARNING]
+> This variant changes `mtd0`. It has been built and its rescue command tested in the U-Boot sandbox, but it has **not** been cold-boot tested in QEMU or on hardware. Do not flash it without UART access and a verified backup.
